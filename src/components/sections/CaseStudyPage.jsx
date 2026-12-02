@@ -68,7 +68,7 @@ const CaseStudyPage = () => {
   if (!project) {
     return (
       <main className="pt-32 pb-24 max-w-3xl mx-auto px-4 sm:px-6 text-center">
-        <p className="text-xs font-bold uppercase tracking-[0.2em] text-ulbi-orange mb-3">{t('case.meta')}</p>
+        <p className="text-xs font-bold uppercase tracking-[0.2em] text-ulbi-orange-ink dark:text-ulbi-orange mb-3">{t('case.meta')}</p>
         <h1 className="text-3xl font-bold text-ulbi-blue mb-4 dark:text-white">{t('case.notFound')}</h1>
         <p className="text-ulbi-blue/70 mb-8 dark:text-zinc-400">{t('case.notFoundDesc')}</p>
         <Link to="/" className="inline-flex px-6 py-3 rounded-full bg-ulbi-blue text-white font-medium hover:bg-[#001b59]">
@@ -90,17 +90,17 @@ const CaseStudyPage = () => {
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
         {/* Breadcrumb */}
         <nav aria-label="Breadcrumb" className="mb-6 text-sm">
-          <ol className="flex flex-wrap items-center gap-2 text-ulbi-blue/60 dark:text-zinc-400">
-            <li><Link to="/" className="hover:text-ulbi-orange">Home</Link></li>
+          <ol className="flex flex-wrap items-center gap-2 text-ulbi-blue/70 dark:text-zinc-400">
+            <li><Link to="/" className="hover:text-ulbi-orange-ink dark:hover:text-ulbi-orange">{t('nav.home')}</Link></li>
             <li aria-hidden="true">/</li>
-            <li><Link to="/#projects" className="hover:text-ulbi-orange">Projects</Link></li>
+            <li><Link to="/#projects" className="hover:text-ulbi-orange-ink dark:hover:text-ulbi-orange">{t('nav.projects')}</Link></li>
             <li aria-hidden="true">/</li>
             <li aria-current="page" className="text-ulbi-blue font-medium dark:text-zinc-200">{project.title}</li>
           </ol>
         </nav>
 
         <Reveal>
-          <p className="text-xs font-bold uppercase tracking-[0.2em] text-ulbi-orange mb-3">{t('case.meta')}</p>
+          <p className="text-xs font-bold uppercase tracking-[0.2em] text-ulbi-orange-ink dark:text-ulbi-orange mb-3">{t('case.meta')}</p>
           <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold text-ulbi-blue tracking-tight mb-4 dark:text-white">
             {project.title}
           </h1>
@@ -121,7 +121,7 @@ const CaseStudyPage = () => {
             ))}
             {project.liveUrl && (
               <a href={project.liveUrl} target="_blank" rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-ulbi-orange text-white text-sm font-medium hover:bg-[#c94520]">
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-ulbi-orange-ink text-white text-sm font-medium hover:bg-[#933408]">
                 {t('modal.live')} ↗
               </a>
             )}
@@ -133,7 +133,7 @@ const CaseStudyPage = () => {
                 if (navigator.share) navigator.share({ title: shareText, url }).catch(() => {});
                 else navigator.clipboard?.writeText(url).catch(() => {});
               }}
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-ulbi-silver text-sm font-medium text-ulbi-blue hover:border-ulbi-orange hover:text-ulbi-orange dark:border-white/15 dark:text-zinc-200"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-ulbi-silver text-sm font-medium text-ulbi-blue hover:border-ulbi-orange hover:text-ulbi-orange-ink dark:hover:text-ulbi-orange dark:border-white/15 dark:text-zinc-200"
             >
               {t('case.share')} ⧉
             </button>
@@ -148,12 +148,12 @@ const CaseStudyPage = () => {
         <div className="grid grid-cols-1 lg:grid-cols-[220px_1fr] gap-10 items-start">
           {/* TOC sticky */}
           <aside className="hidden lg:block sticky top-28 rounded-2xl border border-ulbi-silver bg-white p-5 dark:bg-zinc-900 dark:border-white/10">
-            <h2 className="text-xs font-bold uppercase tracking-[0.2em] text-ulbi-orange mb-4">{t('case.toc')}</h2>
+            <h2 className="text-xs font-bold uppercase tracking-[0.2em] text-ulbi-orange-ink dark:text-ulbi-orange mb-4">{t('case.toc')}</h2>
             <ul className="space-y-1 text-sm">
               {sections.map((s) => (
                 <li key={s.id}>
                   <a href={`#${s.id}`}
-                    className={`block px-3 py-2 rounded-lg transition-colors ${active === s.id ? 'bg-ulbi-orange/10 text-ulbi-orange font-semibold' : 'text-ulbi-blue/70 hover:bg-ulbi-grey dark:text-zinc-400'}`}>
+                    className={`block px-3 py-2 rounded-lg transition-colors ${active === s.id ? 'bg-ulbi-orange/10 text-ulbi-orange-ink dark:text-ulbi-orange font-semibold' : 'text-ulbi-blue/70 hover:bg-ulbi-grey dark:text-zinc-400'}`}>
                     {s.label}
                   </a>
                 </li>
@@ -180,7 +180,7 @@ const CaseStudyPage = () => {
                 <ol className="space-y-3">
                   {steps.map((s, i) => (
                     <li key={i} className="flex gap-3 p-4 rounded-xl bg-white border border-ulbi-silver dark:bg-zinc-900 dark:border-white/10">
-                      <span className="shrink-0 w-7 h-7 rounded-full bg-ulbi-orange text-white text-sm font-bold flex items-center justify-center">{i + 1}</span>
+                      <span className="shrink-0 w-7 h-7 rounded-full bg-ulbi-orange-ink text-white text-sm font-bold flex items-center justify-center">{i + 1}</span>
                       <span className="text-ulbi-blue/80 font-light dark:text-zinc-300">{s}</span>
                     </li>
                   ))}
@@ -214,7 +214,7 @@ const CaseStudyPage = () => {
                 <ul className="space-y-2">
                   {learnings.map((l, i) => (
                     <li key={i} className="flex gap-2 text-ulbi-blue/80 font-light dark:text-zinc-300">
-                      <span className="text-ulbi-orange" aria-hidden="true">✓</span>{l}
+                      <span className="text-ulbi-orange-ink dark:text-ulbi-orange" aria-hidden="true">✓</span>{l}
                     </li>
                   ))}
                 </ul>
@@ -225,19 +225,19 @@ const CaseStudyPage = () => {
             <nav className="grid sm:grid-cols-2 gap-4 pt-4" aria-label="More case studies">
               {prev ? (
                 <Link to={`/projects/${prev.slug}`} className="p-5 rounded-2xl border border-ulbi-silver bg-white hover:border-ulbi-orange group dark:bg-zinc-900 dark:border-white/10">
-                  <span className="block text-xs uppercase tracking-widest text-ulbi-blue/50 mb-1 dark:text-zinc-500">← {t('case.prev')}</span>
-                  <span className="font-semibold text-ulbi-blue group-hover:text-ulbi-orange dark:text-white">{prev.title}</span>
+                  <span className="block text-xs uppercase tracking-widest text-ulbi-blue/70 mb-1 dark:text-zinc-400">← {t('case.prev')}</span>
+                  <span className="font-semibold text-ulbi-blue group-hover:text-ulbi-orange-ink dark:group-hover:text-ulbi-orange dark:text-white">{prev.title}</span>
                 </Link>
               ) : <span />}
               {next && (
                 <Link to={`/projects/${next.slug}`} className="p-5 rounded-2xl border border-ulbi-silver bg-white hover:border-ulbi-orange group text-right dark:bg-zinc-900 dark:border-white/10">
-                  <span className="block text-xs uppercase tracking-widest text-ulbi-blue/50 mb-1 dark:text-zinc-500">{t('case.next')} →</span>
-                  <span className="font-semibold text-ulbi-blue group-hover:text-ulbi-orange dark:text-white">{next.title}</span>
+                  <span className="block text-xs uppercase tracking-widest text-ulbi-blue/70 mb-1 dark:text-zinc-400">{t('case.next')} →</span>
+                  <span className="font-semibold text-ulbi-blue group-hover:text-ulbi-orange-ink dark:group-hover:text-ulbi-orange dark:text-white">{next.title}</span>
                 </Link>
               )}
             </nav>
 
-            <Link to="/#projects" className="inline-flex items-center gap-2 text-ulbi-orange font-medium hover:underline underline-offset-4">
+            <Link to="/#projects" className="inline-flex items-center gap-2 text-ulbi-orange-ink dark:text-ulbi-orange font-medium hover:underline underline-offset-4">
               ← {t('case.back')}
             </Link>
           </div>

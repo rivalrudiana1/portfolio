@@ -4,56 +4,31 @@ import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import Badge from './Badge';
 import { useLanguage } from '../../context/LanguageContext';
+import { GitHubIcon, ExternalLinkIcon } from './icons';
 import { getRepos } from '../../data/projectUtils';
-
-const FOCUSABLE = 'a[href], button:not([disabled]), textarea, input, select, [tabindex]:not([tabindex="-1"])';
+import useFocusTrap from '../../hooks/useFocusTrap';
 
 const ProjectModal = ({ project, onClose }) => {
-  const closeRef = useRef(null);
   const dialogRef = useRef(null);
-  const prevFocusRef = useRef(null);
   const { t } = useLanguage();
   const repos = getRepos(project);
 
-  useEffect(() => {
-    prevFocusRef.current = document.activeElement;
-    const dialog = dialogRef.current;
+  // Fokus: simpan pemicu, kunci Tab, kembalikan fokus saat tutup
+  useFocusTrap(dialogRef, Boolean(project));
 
+  useEffect(() => {
     const handleKey = (e) => {
       if (e.key === 'Escape') {
         e.stopPropagation();
         onClose();
-        return;
-      }
-      // Focus trap sederhana: loop Tab di dalam dialog
-      if (e.key === 'Tab' && dialog) {
-        const nodes = Array.from(dialog.querySelectorAll(FOCUSABLE)).filter(
-          (el) => !el.hasAttribute('disabled') && el.offsetParent !== null
-        );
-        if (nodes.length === 0) {
-          e.preventDefault();
-          return;
-        }
-        const first = nodes[0];
-        const last = nodes[nodes.length - 1];
-        if (e.shiftKey && document.activeElement === first) {
-          e.preventDefault();
-          last.focus();
-        } else if (!e.shiftKey && document.activeElement === last) {
-          e.preventDefault();
-          first.focus();
-        }
       }
     };
     window.addEventListener('keydown', handleKey, true);
     document.body.style.overflow = 'hidden';
-    // Focus close button for keyboard users
-    closeRef.current?.focus();
 
     return () => {
       window.removeEventListener('keydown', handleKey, true);
       document.body.style.overflow = '';
-      prevFocusRef.current?.focus?.();
     };
   }, [onClose]);
 
@@ -93,9 +68,8 @@ const ProjectModal = ({ project, onClose }) => {
           />
         )}
         <button
-          ref={closeRef}
           onClick={onClose}
-          className="absolute top-4 right-4 p-2 rounded-full bg-ulbi-grey/80 border border-ulbi-silver text-ulbi-blue/60 hover:text-ulbi-blue hover:bg-ulbi-silver transition-colors z-10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ulbi-orange dark:bg-zinc-800/90 dark:border-white/15 dark:text-zinc-300 dark:hover:text-white"
+          className="absolute top-4 right-4 p-2 rounded-full bg-ulbi-grey/80 border border-ulbi-silver text-ulbi-blue/70 hover:text-ulbi-blue hover:bg-ulbi-silver transition-colors z-10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ulbi-orange dark:bg-zinc-800/90 dark:border-white/15 dark:text-zinc-300 dark:hover:text-white"
           aria-label={t('modal.close')}
         >
           <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
@@ -123,7 +97,7 @@ const ProjectModal = ({ project, onClose }) => {
               {project.challenge && (
                 <div>
                   <h3 className="text-lg font-semibold text-ulbi-blue mb-3 flex items-center gap-2 dark:text-white">
-                    <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 text-ulbi-orange shrink-0" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                    <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 text-ulbi-orange-ink dark:text-ulbi-orange shrink-0" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
                       <path fillRule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clipRule="evenodd" />
                     </svg>
                     {t('modal.challenge')}
@@ -168,9 +142,7 @@ const ProjectModal = ({ project, onClose }) => {
                     rel="noopener noreferrer"
                     className="flex items-center justify-center gap-2 px-5 py-3 rounded-lg bg-ulbi-blue hover:bg-[#001b59] text-white font-medium transition-colors shadow-md w-full sm:w-auto dark:bg-white dark:text-zinc-950 dark:hover:bg-zinc-200"
                   >
-                    <svg viewBox="0 0 24 24" className="w-5 h-5 fill-current" aria-hidden="true">
-                      <path fillRule="evenodd" clipRule="evenodd" d="M12 2C6.477 2 2 6.477 2 12c0 4.42 2.865 8.166 6.839 9.489.5.092.682-.217.682-.482 0-.237-.008-.866-.013-1.7-2.782.604-3.369-1.34-3.369-1.34-.454-1.156-1.11-1.464-1.11-1.464-.908-.62.069-.608.069-.608 1.003.07 1.531 1.03 1.531 1.03.892 1.529 2.341 1.087 2.91.831.092-.646.35-1.086.636-1.336-2.22-.253-4.555-1.11-4.555-4.943 0-1.091.39-1.984 1.029-2.683-.103-.253-.446-1.27.098-2.647 0 0 .84-.269 2.75 1.025A9.578 9.578 0 0112 6.836c.85.004 1.705.114 2.504.336 1.909-1.294 2.747-1.025 2.747-1.025.546 1.379.203 2.394.1 2.647.64.699 1.028 1.592 1.028 2.683 0 3.842-2.339 4.687-4.566 4.935.359.309.678.919.678 1.852 0 1.336-.012 2.415-.012 2.743 0 .267.18.578.688.48C19.138 20.161 22 16.416 22 12c0-5.523-4.477-10-10-10z"></path>
-                    </svg>
+                    {GitHubIcon}
                     {repo.label}
                   </a>
                 ))}
@@ -179,12 +151,9 @@ const ProjectModal = ({ project, onClose }) => {
                     href={project.liveUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center justify-center gap-2 px-5 py-3 rounded-lg bg-ulbi-orange hover:bg-[#c94520] text-white font-medium transition-colors shadow-lg shadow-ulbi-orange/20 w-full sm:w-auto"
+                    className="flex items-center justify-center gap-2 px-5 py-3 rounded-lg bg-ulbi-orange-ink hover:bg-[#933408] text-white font-medium transition-colors shadow-lg shadow-ulbi-orange/20 w-full sm:w-auto"
                   >
-                    <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-                      <path d="M11 3a1 1 0 100 2h2.586l-6.293 6.293a1 1 0 101.414 1.414L15 6.414V9a1 1 0 102 0V4a1 1 0 00-1-1h-5z" />
-                      <path d="M5 5a2 2 0 00-2 2v8a2 2 0 002 2h8a2 2 0 002-2v-3a1 1 0 10-2 0v3H5V7h3a1 1 0 000-2H5z" />
-                    </svg>
+                    {ExternalLinkIcon}
                     {t('modal.live')}
                   </a>
                 )}

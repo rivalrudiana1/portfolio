@@ -9,8 +9,8 @@ const Skills = () => {
     <section id="skills" className="py-20 sm:py-24 bg-white border-y border-ulbi-silver/50 scroll-mt-20 dark:bg-zinc-950 dark:border-white/10">
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
         <Reveal>
-          <div className="mb-12 sm:mb-16 text-center">
-            <p className="text-xs font-bold uppercase tracking-[0.2em] text-ulbi-orange mb-3">{t('skills.eyebrow')}</p>
+          <div className="mb-10 sm:mb-12 text-center">
+            <p className="text-xs font-bold uppercase tracking-[0.2em] text-ulbi-orange-ink dark:text-ulbi-orange mb-3">{t('skills.eyebrow')}</p>
             <h2 className="text-3xl md:text-4xl font-bold text-ulbi-blue mb-4 tracking-tight dark:text-white">{t('skills.title')}</h2>
             <p className="text-ulbi-blue/70 text-base sm:text-lg max-w-2xl mx-auto font-light dark:text-zinc-400">
               {t('skills.desc')}

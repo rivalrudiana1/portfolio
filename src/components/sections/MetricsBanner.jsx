@@ -45,7 +45,7 @@ const MetricItem = ({ metric, lang }) => {
       <div className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-white mb-2 tracking-tight tabular-nums">
         {display}
       </div>
-      <div className="text-xs md:text-sm font-semibold text-ulbi-orange uppercase tracking-widest max-w-[220px]">
+      <div className="text-xs md:text-sm font-semibold text-white/80 uppercase tracking-widest max-w-[220px] dark:text-ulbi-orange">
         {metric.label}
       </div>
     </div>

@@ -84,7 +84,7 @@ const Contact = () => {
   };
 
   const inputClass = (hasError) =>
-    `w-full px-4 py-3 rounded-xl border bg-white text-ulbi-blue placeholder:text-ulbi-blue/40 focus:outline-2 focus:outline-offset-1 focus:outline-ulbi-orange transition-colors dark:bg-zinc-900 dark:text-zinc-100 dark:placeholder:text-zinc-500 dark:border-white/15 ${
+    `w-full px-4 py-3 rounded-xl border bg-white text-ulbi-blue placeholder:text-ulbi-blue/70 focus:outline-2 focus:outline-offset-1 focus:outline-ulbi-orange transition-colors dark:bg-zinc-900 dark:text-zinc-100 dark:placeholder:text-zinc-400 dark:border-white/15 ${
       hasError ? 'border-red-400 dark:border-red-400' : 'border-ulbi-silver focus:border-ulbi-orange dark:focus:border-ulbi-orange'
     }`;
 
@@ -96,8 +96,8 @@ const Contact = () => {
       <div className="max-w-5xl mx-auto px-4 sm:px-6 relative z-10">
         <Reveal>
           <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-12">
-            <p className="text-xs font-bold uppercase tracking-[0.2em] text-ulbi-orange mb-3">{t('contact.eyebrow')}</p>
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-ulbi-blue mb-6 tracking-tight dark:text-white">{t('contact.title')}</h2>
+            <p className="text-xs font-bold uppercase tracking-[0.2em] text-ulbi-orange-ink dark:text-ulbi-orange mb-3">{t('contact.eyebrow')}</p>
+            <h2 className="text-3xl md:text-4xl font-bold text-ulbi-blue mb-4 tracking-tight dark:text-white">{t('contact.title')}</h2>
             <p className="text-base sm:text-lg text-ulbi-blue/70 leading-relaxed font-light dark:text-zinc-400">
               {t('contact.desc')}
             </p>
@@ -119,15 +119,15 @@ const Contact = () => {
                   aria-label={`${t('contact.emailLabel')}: ${data.contact.email}`}
                   className="w-full text-left px-4 py-3 rounded-xl bg-white/10 hover:bg-white/15 transition-colors break-all"
                 >
-                  <span className="block text-xs uppercase tracking-widest text-white/50 mb-1">{t('contact.emailLabel')} {copied ? `— ${t('contact.copied')}` : ''}</span>
+                  <span className="block text-xs uppercase tracking-widest text-white/60 mb-1">{t('contact.emailLabel')} {copied ? `— ${t('contact.copied')}` : ''}</span>
                   <span className="font-medium">{data.contact.email}</span>
                 </button>
                 <a href={`tel:${normalizeTel(data.contact.phone)}`} className="block px-4 py-3 rounded-xl bg-white/10 hover:bg-white/15 transition-colors">
-                  <span className="block text-xs uppercase tracking-widest text-white/50 mb-1">{t('contact.phoneLabel')}</span>
+                  <span className="block text-xs uppercase tracking-widest text-white/60 mb-1">{t('contact.phoneLabel')}</span>
                   <span className="font-medium">{data.contact.phone}</span>
                 </a>
                 <div className="flex flex-col sm:flex-row gap-3 pt-2">
-                  <a href={data.contact.github} target="_blank" rel="noopener noreferrer" className="flex-1 text-center px-4 py-2.5 rounded-xl bg-ulbi-orange hover:bg-[#c94520] font-semibold transition-colors">
+                  <a href={data.contact.github} target="_blank" rel="noopener noreferrer" className="flex-1 text-center px-4 py-2.5 rounded-xl bg-ulbi-orange-ink hover:bg-[#933408] font-semibold transition-colors">
                     GitHub
                   </a>
                   <a href={data.contact.linkedin} target="_blank" rel="noopener noreferrer" className="flex-1 text-center px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 font-semibold transition-colors">
@@ -157,7 +157,7 @@ const Contact = () => {
                     aria-describedby={errors.name ? 'contact-name-error' : undefined}
                     className={inputClass(errors.name)}
                   />
-                  {errors.name && <p id="contact-name-error" className="mt-2 text-sm text-red-500">{errors.name}</p>}
+                  {errors.name && <p id="contact-name-error" className="mt-2 text-sm text-red-600 dark:text-red-400">{errors.name}</p>}
                 </div>
                 <div>
                   <label htmlFor="contact-email" className="block text-sm font-semibold text-ulbi-blue mb-2 dark:text-zinc-200">Email</label>
@@ -174,7 +174,7 @@ const Contact = () => {
                     aria-describedby={errors.email ? 'contact-email-error' : undefined}
                     className={inputClass(errors.email)}
                   />
-                  {errors.email && <p id="contact-email-error" className="mt-2 text-sm text-red-500">{errors.email}</p>}
+                  {errors.email && <p id="contact-email-error" className="mt-2 text-sm text-red-600 dark:text-red-400">{errors.email}</p>}
                 </div>
               </div>
 
@@ -192,7 +192,7 @@ const Contact = () => {
                   aria-describedby={errors.message ? 'contact-message-error' : undefined}
                   className={`${inputClass(errors.message)} resize-y min-h-[120px]`}
                 />
-                {errors.message && <p id="contact-message-error" className="mt-2 text-sm text-red-500">{errors.message}</p>}
+                {errors.message && <p id="contact-message-error" className="mt-2 text-sm text-red-600 dark:text-red-400">{errors.message}</p>}
               </div>
 
               {status.type !== 'idle' && status.key && (

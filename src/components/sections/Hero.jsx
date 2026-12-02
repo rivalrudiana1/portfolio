@@ -25,19 +25,15 @@ const Hero = () => {
     <section id="home" className="pt-32 pb-16 sm:pb-20 md:pt-44 md:pb-24 flex flex-col items-center justify-center relative overflow-hidden bg-white/70 backdrop-blur-[2px] dark:bg-zinc-950/70 scroll-mt-20">
       <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 text-center">
         <Reveal>
-          {/* Floating status badge */}
-          <div className="animate-float inline-flex mb-7">
-            <div className="relative group">
-              <div className="absolute -inset-0.5 bg-gradient-to-r from-ulbi-blue to-ulbi-orange rounded-full blur opacity-30 group-hover:opacity-60 transition duration-700" aria-hidden="true" />
-              <div className="relative inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/80 backdrop-blur-xl border border-ulbi-blue/15 dark:bg-zinc-900/80 dark:border-white/10">
-                <span className="relative flex h-2.5 w-2.5" aria-hidden="true">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-ulbi-orange opacity-75" />
-                  <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-ulbi-orange" />
-                </span>
-                <span className="text-xs font-semibold tracking-wider text-ulbi-blue uppercase dark:text-zinc-200">
-                  {t('hero.openToWork')}
-                </span>
-              </div>
+          {/* Status badge: teks saja, tanpa glow berputar dan ping tanpa henti (DESIGN.md) */}
+          <div className="inline-flex mb-7">
+            <div className="relative inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/80 backdrop-blur-xl border border-ulbi-blue/15 dark:bg-zinc-900/80 dark:border-white/10">
+              <span className="relative flex h-2.5 w-2.5" aria-hidden="true">
+                <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-ulbi-orange-ink dark:bg-ulbi-orange" />
+              </span>
+              <span className="text-xs font-semibold tracking-wider text-ulbi-blue uppercase dark:text-zinc-200">
+                {t('hero.openToWork')}
+              </span>
             </div>
           </div>
 
@@ -56,10 +52,10 @@ const Hero = () => {
               RR<span className="text-ulbi-orange">.</span>
             </div>
           )}
-          <p className="text-sm text-ulbi-blue/60 mb-4 font-medium dark:text-zinc-400">{data.location}</p>
+          <p className="text-sm text-ulbi-blue/70 mb-4 font-medium dark:text-zinc-400">{data.location}</p>
           {/* Role label */}
           <div className="inline-flex max-w-full items-center justify-center px-4 py-1.5 mb-6 rounded-full border border-ulbi-blue/20 bg-ulbi-blue/5 backdrop-blur-sm dark:border-white/15 dark:bg-white/5">
-            <span className="text-[11px] sm:text-xs font-semibold tracking-widest text-ulbi-orange uppercase text-center">
+            <span className="text-[11px] sm:text-xs font-semibold tracking-widest text-ulbi-orange-ink uppercase text-center dark:text-ulbi-orange">
               {data.role}
             </span>
           </div>
@@ -67,7 +63,7 @@ const Hero = () => {
 
         {/* Main Name */}
         <Reveal delay={100}>
-          <h1 className="text-4xl sm:text-5xl md:text-7xl lg:text-8xl font-extrabold tracking-tighter mb-4 drop-shadow-sm break-words bg-gradient-to-br from-ulbi-blue via-ulbi-blue to-ulbi-orange bg-clip-text text-transparent dark:from-white dark:via-white dark:to-ulbi-orange">
+          <h1 className="text-4xl sm:text-5xl md:text-7xl lg:text-8xl font-extrabold tracking-tighter mb-4 drop-shadow-sm break-words text-ulbi-blue dark:text-white">
             {data.name}
           </h1>
         </Reveal>
@@ -75,8 +71,8 @@ const Hero = () => {
         {/* Typewriter roles */}
         <Reveal delay={160}>
           <p className="min-h-[2rem] sm:min-h-[2.25rem] text-lg sm:text-xl md:text-2xl font-semibold text-ulbi-blue dark:text-zinc-100" aria-live="polite">
-            <span className="bg-gradient-to-r from-ulbi-orange to-[#c94520] bg-clip-text text-transparent">{typedRole}</span>
-            <span className="caret-blink text-ulbi-orange" aria-hidden="true">|</span>
+            <span className="text-ulbi-orange-ink dark:text-ulbi-orange">{typedRole}</span>
+            <span className="caret-blink text-ulbi-orange-ink dark:text-ulbi-orange" aria-hidden="true">|</span>
           </p>
         </Reveal>
 

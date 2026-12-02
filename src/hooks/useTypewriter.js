@@ -1,32 +1,28 @@
 import { useEffect, useState } from 'react';
 
+const reducedMotion = () =>
+  typeof window !== 'undefined' && Boolean(window.matchMedia?.('(prefers-reduced-motion: reduce)').matches);
+
+const firstPhrase = (arr) => arr.find((s) => typeof s === 'string' && s.length > 0) ?? '';
+
 // Typewriter loop: ketik → jeda → hapus → frasa berikutnya.
-// phrases: string[] | string. loop=false berarti berhenti di frasa terakhir.
-export function useTypewriter(phrases, { typeSpeed = 70, deleteSpeed = 36, pause = 1400, loop = true } = {}) {
+// phrases: string[] | string. prefers-reduced-motion: frasa pertama tampil utuh, tanpa animasi.
+export function useTypewriter(phrases, { typeSpeed = 70, deleteSpeed = 36, pause = 1400 } = {}) {
   const list = Array.isArray(phrases) ? phrases : [phrases];
   const listKey = JSON.stringify(list);
-  const [text, setText] = useState('');
-  const [done, setDone] = useState(false);
+  const [text, setText] = useState(() => (reducedMotion() ? firstPhrase(list) : ''));
   const [prevKey, setPrevKey] = useState(listKey);
 
   // Reset saat daftar frasa (bahasa) berganti — pola "adjust state during render"
   // yang direkomendasikan React docs, bukan setState di dalam effect.
   if (prevKey !== listKey) {
     setPrevKey(listKey);
-    setText('');
-    setDone(false);
+    setText(reducedMotion() ? firstPhrase(list) : '');
   }
 
   useEffect(() => {
-    let items = [];
-    try {
-      items = JSON.parse(listKey);
-    } catch {
-      return undefined;
-    }
-    if (!Array.isArray(items) || items.length === 0) return undefined;
-    // Guard: pastikan semua item string
-    items = items.filter((s) => typeof s === 'string' && s.length > 0);
+    if (reducedMotion()) return undefined; // teks sudah diisi saat render
+    const items = JSON.parse(listKey).filter((s) => typeof s === 'string' && s.length > 0);
     if (items.length === 0) return undefined;
 
     let phrase = 0;
@@ -36,20 +32,10 @@ export function useTypewriter(phrases, { typeSpeed = 70, deleteSpeed = 36, pause
 
     const step = () => {
       const current = items[phrase];
-      if (typeof current !== 'string') {
-        phrase = (phrase + 1) % items.length;
-        char = 0;
-        timer = setTimeout(step, 350);
-        return;
-      }
       if (!deleting) {
         char += 1;
         setText(current.slice(0, char));
         if (char === current.length) {
-          if (!loop && phrase === items.length - 1) {
-            setDone(true);
-            return;
-          }
           timer = setTimeout(() => {
             deleting = true;
             step();
@@ -72,7 +58,7 @@ export function useTypewriter(phrases, { typeSpeed = 70, deleteSpeed = 36, pause
 
     timer = setTimeout(step, 400);
     return () => clearTimeout(timer);
-  }, [listKey, typeSpeed, deleteSpeed, pause, loop]);
+  }, [listKey, typeSpeed, deleteSpeed, pause]);
 
-  return { text, done };
+  return { text };
 }

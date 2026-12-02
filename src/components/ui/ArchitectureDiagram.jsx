@@ -123,7 +123,7 @@ const ArchitectureDiagram = ({ type = 'fuzzy', title }) => {
         <FlowRow items={items} />
       </div>
       {title && (
-        <figcaption className="mt-2 text-center text-xs text-ulbi-blue/60 dark:text-zinc-500">
+        <figcaption className="mt-2 text-center text-xs text-ulbi-blue/70 dark:text-zinc-400">
           {title}
         </figcaption>
       )}

@@ -1,6 +1,6 @@
 import { Suspense, lazy, useCallback, useEffect, useState } from 'react';
 import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom';
-import { AnimatePresence } from 'framer-motion';
+import { AnimatePresence, MotionConfig } from 'framer-motion';
 import Navbar from './components/layout/Navbar';
 import Footer from './components/layout/Footer';
 import Hero from './components/sections/Hero';
@@ -13,7 +13,6 @@ import Education from './components/sections/Education';
 import Certifications from './components/sections/Certifications';
 import Contact from './components/sections/Contact';
 import BackToTop from './components/ui/BackToTop';
-import AnimatedBackground from './components/ui/AnimatedBackground';
 import WelcomeScreen from './components/ui/WelcomeScreen';
 import { useLanguage } from './context/LanguageContext';
 
@@ -35,7 +34,8 @@ function ScrollToHash() {
       const id = hash.replace('#', '');
       // Tunggu lazy/home render dulu
       const t = setTimeout(() => {
-        document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+        document.getElementById(id)?.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
       }, 80);
       return () => clearTimeout(t);
     }
@@ -76,8 +76,6 @@ function Shell() {
 
   return (
     <div className="min-h-screen overflow-x-clip bg-ulbi-grey text-ulbi-blue font-sans selection:bg-ulbi-orange selection:text-white dark:bg-zinc-950 dark:text-zinc-100">
-      <AnimatedBackground />
-
       <AnimatePresence>
         {isHome && !welcomed && <WelcomeScreen key="welcome" onDone={handleWelcomeDone} />}
       </AnimatePresence>
@@ -108,9 +106,11 @@ function Shell() {
 
 function App() {
   return (
-    <BrowserRouter>
-      <Shell />
-    </BrowserRouter>
+    <MotionConfig reducedMotion="user">
+      <BrowserRouter>
+        <Shell />
+      </BrowserRouter>
+    </MotionConfig>
   );
 }
 

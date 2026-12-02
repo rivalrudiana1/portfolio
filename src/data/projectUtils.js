@@ -12,11 +12,6 @@ export function getRepos(project) {
   return [];
 }
 
-export function getProjectBySlug(projects, slug) {
-  if (!Array.isArray(projects) || !slug) return null;
-  return projects.find((p) => p.slug === slug) ?? null;
-}
-
 // Normalisasi nomor tel: pertahankan angka dan '+' di depan saja.
 export function normalizeTel(phone) {
   if (typeof phone !== 'string') return '';

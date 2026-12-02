@@ -4,7 +4,7 @@ export const personalInfo = {
   summary:
     "Lulusan D3 Teknik Informatika ULBI (IPK 3.79). Spesialis arsitektur data kompleks (fuzzy matching, time-overlap query, algoritma prediktif) dengan pengalaman memimpin organisasi legislatif mahasiswa.",
   location: "Kota Bandung, Jawa Barat",
-  photo: "/images/profile.svg", // Ganti dengan /images/profile.jpg jika sudah ada foto asli
+  photo: "/images/profile.jpg",
   siteUrl: "https://portfolio-eight-brown-x3erim3vum.vercel.app",
   metrics: [
     { value: 46973, display: "46.973+", label: "Baris Data Operasional Disinkronisasi" },
@@ -345,18 +345,18 @@ export const personalInfo = {
 export const skillsData = [
   {
     category: "Languages & Core",
-    skills: ["PHP 8.2", "JavaScript", "HTML5/CSS3", "Node.js"],
+    skills: ["PHP 8.2", "JavaScript", "HTML5/CSS3", "Node.js", "Python", "SQL"],
   },
   {
     category: "Frameworks & Libs",
-    skills: ["Laravel 11", "React.js", "Express.js", "Tailwind CSS", "Alpine.js", "Vite"],
+    skills: ["Laravel 11", "React.js", "Express.js", "Tailwind CSS", "Alpine.js", "Vite", "Streamlit", "scikit-learn", "Prisma ORM"],
   },
   {
     category: "Databases & IoT",
-    skills: ["MySQL", "PostgreSQL", "RESTful API", "ESP32"],
+    skills: ["MySQL", "PostgreSQL", "RESTful API", "ESP32", "IoT Sensor Integration"],
   },
   {
     category: "Architecture & Logic",
-    skills: ["Fuzzy Matching", "Time-Overlap Query", "WMA / ROP", "Data Normalization", "RBAC", "Git/GitHub"],
+    skills: ["Fuzzy Matching", "Time-Overlap Query", "WMA / ROP", "Data Normalization", "RBAC", "Git/GitHub", "MVC Pattern", "Linear Regression"],
   },
 ];

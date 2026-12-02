@@ -7,7 +7,7 @@ export const personalInfoEn = {
   summary:
     "Fresh D3 Informatics Engineering graduate from ULBI (GPA 3.79). Specialist in complex data architectures (fuzzy matching, time-overlap queries, predictive algorithms) with student-legislative leadership experience.",
   location: "Bandung, West Java",
-  photo: "/images/profile.svg",
+  photo: "/images/profile.jpg",
   siteUrl: "https://portfolio-eight-brown-x3erim3vum.vercel.app",
   metrics: [
     { value: 46973, display: "46,973+", label: "Operational Data Rows Synchronized" },

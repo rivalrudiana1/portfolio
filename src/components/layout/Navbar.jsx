@@ -79,17 +79,17 @@ const Navbar = () => {
     if (mobile) {
       return `block px-3 py-3 rounded-xl text-base font-medium transition-colors ${
         isActive
-          ? 'bg-ulbi-orange/10 text-ulbi-orange'
-          : 'text-ulbi-blue hover:bg-ulbi-grey hover:text-ulbi-orange dark:text-zinc-100 dark:hover:bg-white/10'
+          ? 'bg-ulbi-orange/10 text-ulbi-orange-ink dark:text-ulbi-orange'
+          : 'text-ulbi-blue hover:bg-ulbi-grey hover:text-ulbi-orange-ink dark:hover:text-ulbi-orange dark:text-zinc-100 dark:hover:bg-white/10'
       }`;
     }
     return `text-sm font-medium transition-colors ${
-      isActive ? 'text-ulbi-orange' : 'text-ulbi-blue/70 hover:text-ulbi-orange dark:text-zinc-400 dark:hover:text-ulbi-orange'
+      isActive ? 'text-ulbi-orange-ink dark:text-ulbi-orange' : 'text-ulbi-blue/70 hover:text-ulbi-orange-ink dark:hover:text-ulbi-orange dark:text-zinc-400'
     }`;
   };
 
   const iconBtn =
-    'inline-flex items-center justify-center w-10 h-10 rounded-full border border-ulbi-silver bg-white text-ulbi-blue hover:border-ulbi-orange hover:text-ulbi-orange transition-colors dark:border-white/15 dark:bg-zinc-900 dark:text-zinc-200 dark:hover:border-ulbi-orange dark:hover:text-ulbi-orange';
+    'inline-flex items-center justify-center w-10 h-10 rounded-full border border-ulbi-silver bg-white text-ulbi-blue hover:border-ulbi-orange hover:text-ulbi-orange-ink dark:hover:text-ulbi-orange transition-colors dark:border-white/15 dark:bg-zinc-900 dark:text-zinc-200 dark:hover:border-ulbi-orange';
 
   return (
     <nav
@@ -109,9 +109,9 @@ const Navbar = () => {
         <Link
           to="/"
           onClick={() => setOpen(false)}
-          className="text-xl font-extrabold tracking-tighter text-ulbi-blue hover:text-ulbi-orange transition-colors dark:text-white"
+          className="text-xl font-extrabold tracking-tighter text-ulbi-blue hover:text-ulbi-orange-ink dark:hover:text-ulbi-orange transition-colors dark:text-white"
         >
-          RIVAL<span className="text-ulbi-orange">.</span>
+          RIVAL<span className="text-ulbi-orange-ink dark:text-ulbi-orange">.</span>
         </Link>
 
         <ul className="hidden md:flex items-center gap-8">
@@ -132,7 +132,7 @@ const Navbar = () => {
           <a
             href={hrefFor('contact')}
             onClick={() => setOpen(false)}
-            className="hidden sm:inline-flex items-center justify-center px-5 py-2 text-sm font-medium rounded-full bg-ulbi-orange text-white hover:bg-[#c94520] transition-colors shadow-sm"
+            className="hidden sm:inline-flex items-center justify-center px-5 py-2 text-sm font-medium rounded-full bg-ulbi-orange-ink text-white hover:bg-[#933408] transition-colors shadow-sm"
           >
             {t('nav.cta')}
           </a>
@@ -145,10 +145,10 @@ const Navbar = () => {
             aria-label={t('nav.lang')}
             className="inline-flex items-center rounded-full border border-ulbi-silver bg-white text-xs font-bold overflow-hidden dark:border-white/15 dark:bg-zinc-900"
           >
-            <span className={`px-2.5 py-2 transition-colors ${lang === 'id' ? 'bg-ulbi-blue text-white dark:bg-ulbi-orange' : 'text-ulbi-blue/50 dark:text-zinc-400'}`}>
+            <span className={`px-2.5 py-2 transition-colors ${lang === 'id' ? 'bg-ulbi-blue text-white dark:bg-ulbi-orange-ink' : 'text-ulbi-blue/70 dark:text-zinc-400'}`}>
               ID
             </span>
-            <span className={`px-2.5 py-2 transition-colors ${lang === 'en' ? 'bg-ulbi-blue text-white dark:bg-ulbi-orange' : 'text-ulbi-blue/50 dark:text-zinc-400'}`}>
+            <span className={`px-2.5 py-2 transition-colors ${lang === 'en' ? 'bg-ulbi-blue text-white dark:bg-ulbi-orange-ink' : 'text-ulbi-blue/70 dark:text-zinc-400'}`}>
               EN
             </span>
           </button>
@@ -213,7 +213,7 @@ const Navbar = () => {
               <a
                 href={hrefFor('contact')}
                 onClick={() => setOpen(false)}
-                className="flex items-center justify-center px-5 py-3 text-sm font-semibold rounded-full bg-ulbi-orange text-white hover:bg-[#c94520] transition-colors"
+                className="flex items-center justify-center px-5 py-3 text-sm font-semibold rounded-full bg-ulbi-orange-ink text-white hover:bg-[#933408] transition-colors"
               >
                 {t('nav.cta')}
               </a>
