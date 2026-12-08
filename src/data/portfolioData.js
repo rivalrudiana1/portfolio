@@ -41,7 +41,7 @@ export const personalInfo = {
     {
       slug: "warehouse-management-system",
       title: "Warehouse Management System (WMS)",
-      tech: ["Laravel", "React", "Recharts", "WMA", "ROP"],
+      tech: ["React", "Express", "PostgreSQL", "Recharts", "WMA", "ROP"],
       image: "/images/projects/wms-169.png",
       desc: "Fitur prediksi inventaris menggunakan Weighted Moving Average (WMA) & Reorder Point (ROP) dengan dashboard analitik real-time.",
       fullDesc:
@@ -98,7 +98,7 @@ export const personalInfo = {
     {
       slug: "iot-hydroponic-dashboard",
       title: "IoT Hydroponic Monitoring Dashboard",
-      tech: ["ESP32", "React", "Express", "REST API"],
+      tech: ["ESP32", "Laravel", "REST API"],
       image: "/images/projects/Hydrodash-169.png",
       desc: "Dashboard pemantauan pH, suhu, dan TDS secara real-time dari mikrokontroler ESP32 untuk perawatan hidroponik.",
       fullDesc:
@@ -106,14 +106,38 @@ export const personalInfo = {
       challenge:
         "Data sensor kontinu perlu diolah dan divisualkan agar mudah dibaca petani/operator secara real-time.",
       solution:
-        "Merancang arsitektur ingest data ESP32 via REST API dan visualisasi real-time di dashboard web.",
+        "Merancang arsitektur ingest data ESP32 via REST API berbasis Laravel dan visualisasi real-time di dashboard web.",
       impact:
         "Memudahkan pemantauan kondisi nutrisi dan suhu tanaman secara real-time.",
       githubUrl: null,
       liveUrl: null,
     },
+
     {
-      slug: "cukimai-ai-konsultasi",
+      slug: "warehouse-management-system",
+      title: "Warehouse Management System (WMS)",
+      tech: ["React", "Express", "PostgreSQL", "Recharts", "WMA", "ROP"],
+      image: "/images/projects/wms-169.png",
+      desc: "Fitur prediksi inventaris menggunakan Weighted Moving Average (WMA) & Reorder Point (ROP) dengan dashboard analitik real-time.",
+      fullDesc:
+        "Sistem manajemen gudang full-stack yang mendigitalkan alur B2B, purchase order, dan pelacakan inventaris end-to-end, dilengkapi dashboard analitik interaktif dan simulasi WMA/ROP.",
+      challenge:
+        "Perusahaan sering kehabisan barang kritis tanpa peringatan atau menimbun barang yang perputarannya lambat.",
+      solution:
+        "Menerapkan WMA untuk peramalan permintaan berbasis bobot historis dan ROP untuk notifikasi otomatis kapan barang harus dipesan kembali, divisualkan via Recharts.",
+      impact:
+        "Mengurangi risiko stockout dan mengoptimalkan belanja modal inventaris dengan keputusan berbasis data.",
+      repoLinks: [
+        { label: "Frontend", url: "https://github.com/rivalrudiana1/WMA-ROP" },
+        {
+          label: "Backend",
+          url: "https://github.com/rivalrudiana1/WMA-ROP-BE",
+        },
+      ],
+      liveUrl: null,
+    },
+    {
+      slug: "mahasense-ai-konsultasi",
       title: "Mahasense: Consultation and Understanding of Campus Issues",
       tech: ["Python", "Streamlit", "scikit-learn", "Groq"],
       image: "/images/projects/Mahasense-169.png",
