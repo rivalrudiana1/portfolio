@@ -19,7 +19,7 @@ export const personalInfoEn = {
       slug: "audit-sinkronisasi-pemakaman",
       title: "Cemetery Data Audit & Synchronization System",
       tech: ["Laravel", "React", "MySQL"],
-      image: "/images/projects/audit-pemakaman.svg",
+      image: "/images/projects/Audys-169.png",
       desc: "Production-scale system processing 46,973 data rows. Data normalization with Exact & Fuzzy Matching.",
       fullDesc:
         "Enterprise-grade application for the Bandung Ciptabintar agency, resolving duplication and desynchronization of cemetery records between the legacy system and the latest field survey.",
@@ -36,12 +36,12 @@ export const personalInfoEn = {
       slug: "warehouse-management-system",
       title: "Warehouse Management System (WMS)",
       tech: ["Laravel", "React", "Recharts", "WMA", "ROP"],
-      image: "/images/projects/wms.svg",
+      image: "/images/projects/wms-169.png",
       desc: "Inventory forecasting with Weighted Moving Average (WMA) & Reorder Point (ROP), plus a real-time analytics dashboard.",
       fullDesc:
         "Full-stack warehouse management system digitizing B2B workflows, purchase orders, and end-to-end inventory tracking, with an interactive analytics dashboard and WMA/ROP simulation.",
       challenge:
-        "The company kept running out of critical stock without warning — or overstocking slow-moving items.",
+        "The company kept running out of critical stock without warning, or overstocking slow-moving items.",
       solution:
         "Applied WMA for demand forecasting based on historical weights and ROP for automatic reorder notifications, visualized with Recharts.",
       impact:
@@ -56,7 +56,7 @@ export const personalInfoEn = {
       slug: "campus-facility-booking",
       title: "Campus Facility Booking System",
       tech: ["Laravel 11", "PHP 8.2", "MySQL", "RBAC"],
-      image: "/images/projects/facility-booking.svg",
+      image: "/images/projects/peminjaman-ruangan-169.png",
       desc: "Real-time validation with time-overlap queries, RBAC, and tiered approval workflows to prevent double booking.",
       fullDesc:
         "Campus facility booking system letting students and lecturers reserve rooms, labs, and equipment. Structured relational database with foreign keys, strict server-side validation, and document-type filtering.",
@@ -73,7 +73,7 @@ export const personalInfoEn = {
       slug: "e-voting-pemira-ulbi",
       title: "E-Voting PEMIRA ULBI",
       tech: ["Laravel", "Tailwind CSS", "Alpine.js"],
-      image: "/images/projects/evoting.svg",
+      image: "/images/projects/pemira-169.png",
       desc: "Campus election app serving 700+ students, built with a 3-person team under strict council regulations.",
       fullDesc:
         "Digital student general-election (PEMIRA) platform for ULBI. Translated strict student-council election rules into a digital verification flow that preserves data integrity and prevents double voting.",
@@ -90,7 +90,7 @@ export const personalInfoEn = {
       slug: "iot-hydroponic-dashboard",
       title: "IoT Hydroponic Monitoring Dashboard",
       tech: ["ESP32", "React", "Express", "REST API"],
-      image: "/images/projects/iot-hydroponic.svg",
+      image: "/images/projects/Hydrodash-169.png",
       desc: "Real-time dashboard for pH, temperature, and TDS readings streamed from an ESP32 microcontroller.",
       fullDesc:
         "Dashboard ingesting and integrating a continuous data stream from an ESP32, visualizing 3 sensors (pH, temperature, TDS) in real time to optimize hydroponic care decisions.",
@@ -105,12 +105,12 @@ export const personalInfoEn = {
     },
     {
       slug: "cukimai-ai-konsultasi",
-      title: "Mahasense — Consultation and Understanding of Campus Issues",
+      title: "Mahasense: Consultation and Understanding of Campus Issues",
       tech: ["Python", "Streamlit", "scikit-learn", "Groq"],
-      image: "/images/projects/cukimai.svg",
+      image: "/images/projects/Mahasense-169.png",
       desc: "AI student counseling app (NLP + LLM): classifies concerns into main, supporting, and severity categories, then Groq LLM drafts solutions + to-do list.",
       fullDesc:
-        "Mahasense — Consultation and Understanding of Campus Issues with Machine Learning and Artificial Intelligence. Users write their problem in free text; an NLP pipeline (TF-IDF Vectorizer + multi-output Logistic Regression, trained via train_model.py / auto_train.py on dataset.csv) maps it to a main category, supporting category, and severity level, then the Groq API (groq_client.py) composes a personalized solution and action list.",
+        "Mahasense: Consultation and Understanding of Campus Issues with Machine Learning and Artificial Intelligence. Users write their problem in free text; an NLP pipeline (TF-IDF Vectorizer + multi-output Logistic Regression, trained via train_model.py / auto_train.py on dataset.csv) maps it to a main category, supporting category, and severity level, then the Groq API (groq_client.py) composes a personalized solution and action list.",
       challenge:
         "Unstructured student complaints are hard to categorize manually for relevant advice.",
       solution:
@@ -118,94 +118,6 @@ export const personalInfoEn = {
       impact:
         "Turns free-form venting into structured analysis plus a concrete action plan in one click.",
       githubUrl: "https://github.com/rivalrudiana1/Mahasense",
-      liveUrl: null,
-    },
-    {
-      slug: "sipadu-information-system",
-      title: "SIPADU — Full-Stack Information System",
-      tech: ["Express", "Prisma", "React", "Tailwind CSS"],
-      image: "/images/projects/sipadu.svg",
-      desc: "Full-stack information system: Express + Prisma backend with JWT & bcrypt auth, React + router + Tailwind frontend.",
-      fullDesc:
-        "SIPADU monorepo with a Backend (Node.js, Express 5, Prisma ORM, JWT authentication with bcrypt hashing, CORS, dotenv) and Frontend (React 18, Vite, Tailwind CSS, react-router-dom, axios, SweetAlert2, Material Tailwind) connected via REST API.",
-      challenge:
-        "Needed a secure information-system foundation (login/sessions) with a clean frontend-backend split.",
-      solution:
-        "Built a JWT-authenticated REST API on the backend with a Prisma schema, and a React SPA with routing and a centralized HTTP client on the frontend.",
-      impact:
-        "Reusable foundation for campus/organization information systems with secure login and a modern UI.",
-      repoLinks: [
-        { label: "Monorepo", url: "https://github.com/rivalrudiana1/SIPADU" },
-        { label: "Frontend", url: "https://github.com/rivalrudiana1/Frontend_SIPADU" },
-      ],
-      liveUrl: null,
-    },
-    {
-      slug: "tasty-food-resto",
-      title: "TASTY_FOOD — Restaurant Company Profile",
-      tech: ["Laravel 10", "PHP 8.1", "MySQL", "Blade"],
-      image: "/images/projects/tasty-food.svg",
-      desc: "Laravel 10 restaurant company profile: news + detail pages, gallery, contact form, admin dashboard with auth and trash/restore.",
-      fullDesc:
-        "Culinary business profile website on Laravel 10 (PHP 8.1, Sanctum). Public pages: home, about, news list & detail, gallery, and a contact form stored in the database. Admin panel: dashboard, authentication, content management, and trash for restoring deleted data.",
-      challenge:
-        "Restaurant content (news, gallery, info) had to be manageable by the owner without touching code, safe from accidental deletion.",
-      solution:
-        "Separated public and admin routes with auth middleware, full CRUD plus soft-delete (TrashController) so deleted data can be recovered.",
-      impact:
-        "The owner independently manages website content; data is safe thanks to the trash/restore pattern.",
-      githubUrl: "https://github.com/rivalrudiana1/TASTY_FOOD",
-      liveUrl: null,
-    },
-    {
-      slug: "tidur-in-sleep-recommender",
-      title: "Tidur.in — Sleep Time Recommender",
-      tech: ["Python", "Streamlit", "scikit-learn"],
-      image: "/images/projects/tidur.svg",
-      desc: "Tiny machine-learning app: linear regression recommends your ideal bedtime from wake-up time and daily activity.",
-      fullDesc:
-        "Educational Streamlit app training a LinearRegression model on a small dataset (wake-up time and activity duration as features, bedtime as target). Users enter two numbers and get a bedtime recommendation in HH:MM format, with a transparent training-data expander.",
-      challenge:
-        "Demonstrating how regression ML works interactively in a way anyone can grasp.",
-      solution:
-        "Bundled training and inference in a single app.py with the training data visualized right in the UI.",
-      impact:
-        "An approachable ML demo: users see data, model, and result on one screen.",
-      githubUrl: "https://github.com/rivalrudiana1/Tidur.in",
-      liveUrl: null,
-    },
-    {
-      slug: "flutter-form-uts",
-      title: "Flutter Form App (Mobile Programming Midterm)",
-      tech: ["Flutter", "Dart"],
-      image: "/images/projects/flutter-uts.svg",
-      desc: "Flutter mobile app for the midterm exam: validated form, confirmation dialog, thank-you page, slide+fade transitions, mobile & tablet responsive.",
-      fullDesc:
-        "Midterm project for the Mobile Programming course (D3 Informatics, ULBI). Features: name & email form with validation (required, email format), inline error messages, confirmation dialog after submit, navigation to a Thank You page, slide + fade transitions, and adaptive single-column (mobile) vs two-column (tablet) layout.",
-      challenge:
-        "Meeting the exam rubric: validation, error feedback, dialogs, navigation, animation, and responsiveness in one small app.",
-      solution:
-        "Composed reusable form widgets with validators, custom route transitions, and a screen-width-based layout builder.",
-      impact:
-        "Passed the midterm with an app demonstrating complete Flutter fundamentals; screenshots available in the repo.",
-      githubUrl: "https://github.com/rivalrudiana1/ATS-MP",
-      liveUrl: null,
-    },
-    {
-      slug: "tugas-1-mp-crud-ui",
-      title: "Mobile Programming Task 1 — Flutter CRUD UI",
-      tech: ["Flutter", "Dart", "Material Design"],
-      image: "/images/projects/tugas-1-mp.svg",
-      desc: "Flutter mobile prototype: multi-page navigation (Login, Home, Dashboard, Add, Update) demonstrating a CRUD UI flow.",
-      fullDesc:
-        "Task 1 project for the Mobile Programming course (D3 Informatics, ULBI). Prototype app built with Flutter (SDK ^3.7.2) using structured routing: LoginPage (/), HomePage (/home), DashboardPage (/dashboard), AddPage (/add), and UpdatePage (/update) for Add and Update data flows.",
-      challenge:
-        "Demonstrating basic navigation, UI layout, and data-management logic (Add/Update) in one clean prototype.",
-      solution:
-        "Used structured MaterialApp routes with a dedicated page per flow (login, home, dashboard, add, update) plus Cupertino Icons for a consistent UI.",
-      impact:
-        "Fulfilled the Mobile Programming assignment with a CRUD UI foundation ready for database/API integration.",
-      githubUrl: "https://github.com/rivalrudiana1/Tugas-1-MP",
       liveUrl: null,
     },
   ],
@@ -277,6 +189,14 @@ export const personalInfoEn = {
   },
   certifications: [
     {
+      title: "SAP Course BC400 — Introduction to the ABAP Workbench",
+      issuer: "SAP University Partnership Program / EDUGATE",
+      year: "2025",
+      file: "/certificates/sap-bc400-abap-workbench.pdf",
+      thumb: "/certificates/thumbs/sap-bc400-abap-workbench.jpg",
+      type: "pdf",
+    },
+    {
       title: "Public Lecture — Large Language Models (LLMs) and Advanced Algorithms",
       issuer: "ULBI / HIMATIF-23",
       year: "2025",
@@ -307,19 +227,19 @@ export const personalInfoEn = {
       type: "pdf",
     },
     {
-      title: "ULBI Grand Inauguration — Committee (May 22, 2024)",
-      issuer: "MPM ULBI",
-      year: "2024",
-      file: "/certificates/pelantikan-akbar-2024-2025.pdf",
-      thumb: "/certificates/thumbs/pelantikan-akbar-2024-2025.jpg",
+      title: "hacktiv8 2026 — Participant",
+      issuer: "hacktiv8",
+      year: "2026",
+      file: "/certificates/hacktiv8-2026.pdf",
+      thumb: "/certificates/thumbs/hacktiv8-2026.jpg",
       type: "pdf",
     },
     {
-      title: "PKKMB ULBI 2024 — Participant",
-      issuer: "Universitas Logistik dan Bisnis Internasional",
-      year: "2024",
-      file: "/certificates/pkkmb.pdf",
-      thumb: "/certificates/thumbs/pkkmb.jpg",
+      title: "First-Level Computer Network Technician — BNSP",
+      issuer: "BNSP",
+      year: "2026",
+      file: "/certificates/kompetensi-2026.pdf",
+      thumb: "/certificates/thumbs/kompetensi-2026.jpg",
       type: "pdf",
     },
     {

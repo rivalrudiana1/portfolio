@@ -171,7 +171,7 @@ const CaseStudyPage = () => {
             <section id="architecture" className="scroll-mt-28">
               <h2 className="text-2xl font-bold text-ulbi-blue mb-4 dark:text-white">{t('case.architecture')}</h2>
               {archText && <p className="text-ulbi-blue/70 mb-4 font-light dark:text-zinc-400">{archText}</p>}
-              <ArchitectureDiagram type={detail?.diagram ?? 'fuzzy'} title={`${t('case.architecture')} — ${project.title}`} />
+              <ArchitectureDiagram type={detail?.diagram ?? 'fuzzy'} title={`${t('case.architecture')}: ${project.title}`} />
             </section>
 
             <section id="implementation" className="scroll-mt-28">

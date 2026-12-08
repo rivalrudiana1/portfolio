@@ -36,11 +36,10 @@ function FlowRow({ items }) {
   const gap = 34;
   const y = 20;
   const totalW = items.length * w + (items.length - 1) * gap;
-  const startX = Math.max(0, (640 - totalW) / 2);
   return (
-    <svg viewBox="0 0 640 100" className="w-full h-auto" role="img" aria-label="Diagram alur arsitektur">
+    <svg viewBox={`0 0 ${totalW} 100`} className="h-auto w-full min-w-[560px]" role="img" aria-label="Diagram alur arsitektur">
       {items.map((n, i) => {
-        const x = startX + i * (w + gap);
+        const x = i * (w + gap);
         return (
           <g key={n.title}>
             <Node x={x} y={y} title={n.title} sub={n.sub} />
