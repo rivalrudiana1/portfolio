@@ -24,7 +24,7 @@ export const personalInfo = {
     {
       slug: "audit-sinkronisasi-pemakaman",
       title: "Sistem Audit & Sinkronisasi Data Pemakaman",
-      tech: ["Laravel", "React", "MySQL"],
+      tech: ["Laravel", "MySQL"],
       image: "/images/projects/Audys-169.png",
       desc: "Sistem skala produksi memproses 46.973 baris data. Normalisasi data serta implementasi Exact & Fuzzy Matching.",
       fullDesc:
