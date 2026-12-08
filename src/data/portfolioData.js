@@ -68,7 +68,7 @@ export const personalInfo = {
       image: "/images/projects/peminjaman-ruangan-169.png",
       desc: "Validasi real-time dengan time-overlap query, RBAC, dan approval workflow berjenjang untuk mencegah double booking.",
       fullDesc:
-        "Sistem pemesanan fasilitas kampus yang memfasilitasi mahasiswa dan dosen meminjam ruangan, lab, dan peralatan. Arsitektur database relasional terstruktur dengan foreign key, server-side validation, dan filter tipe dokumen.",
+        "Sistem pemesanan fasilitas kampus yang memfasilitasi organisasi mahasiswa dalam meminjam ruangan, lab, dan peralatan. Arsitektur database relasional terstruktur dengan foreign key, server-side validation, dan filter tipe dokumen.",
       challenge:
         "Sistem manual sebelumnya rentan konflik jadwal peminjaman di waktu yang sama.",
       solution:
